@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KwentaWise · Cost, Pricing and Profit Calculator</title>
+  <meta name="description" content="KwentaWise helps small business owners compute product cost, set a selling price and see profit and break-even.">
+  <link rel="icon" href="img/kwentawise-mark.png" type="image/png">
+  <script>
+    // Send visitors who have not logged in to the log-in page first.
+    (function () {
+      var s = null;
+      try { s = localStorage.getItem("kwentawise-session") || sessionStorage.getItem("kwentawise-session"); } catch (e) { s = null; }
+      if (!s) location.replace("login.html");
+    })();
+  </script>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <aside class="sidebar">
+    <a class="logo-card" href="#dashboard" aria-label="KwentaWise dashboard">
+      <img src="img/kwentawise-logo-full.png" alt="KwentaWise logo: cost, price, profit" width="480" height="457">
+    </a>
+    <a class="brand-compact" href="#dashboard" aria-label="KwentaWise dashboard">
+      <span class="mark"><img src="img/kwentawise-mark.png" alt="" width="38" height="38"></span>
+      <span><strong>Kwenta<span>Wise</span></strong><small>Price it right. Earn what it's worth.</small></span>
+    </a>
+    <nav class="menu" aria-label="Main menu">
+      <a href="#dashboard" data-page="dashboard">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z"/></svg></span>
+        <span class="nav-text"><b>Dashboard</b><small>This month at a glance</small></span>
+      </a>
+      <a href="#products" data-page="products">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8zm5-5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></span>
+        <span class="nav-text"><b>Products</b><small>Costs and selling prices</small></span>
+      </a>
+      <a href="#ingredients" data-page="ingredients">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v2h-1v3.2l4.4 7.6A4.8 4.8 0 0 1 16.2 22H7.8a4.8 4.8 0 0 1-4.2-7.2L8 7.2V4H7zm3 2v3.7L7.4 12h9.2L14 7.7V4z"/></svg></span>
+        <span class="nav-text"><b>Ingredients</b><small>What you buy and its cost</small></span>
+      </a>
+      <a href="#expenses" data-page="expenses">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zm3 5v2h6V7zm0 4v2h6v-2z"/></svg></span>
+        <span class="nav-text"><b>Expenses</b><small>Rent, bills and permits</small></span>
+      </a>
+      <a href="#breakeven" data-page="breakeven">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18v2H3zm2-3 5-6 4 3 6-8 1.6 1.2-7.2 9.6-4-3-3.9 4.6z"/></svg></span>
+        <span class="nav-text"><b>Break-even</b><small>Pieces needed to earn</small></span>
+      </a>
+      <a href="#settings" data-page="settings">
+        <span class="nav-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span>
+        <span class="nav-text"><b>Settings</b><small>Business and sample data</small></span>
+      </a>
+    </nav>
+    <section class="side-month" id="side-month" aria-label="This month"></section>
+    <div class="side-foot">
+      <div class="who">
+        <span class="avatar" id="who-avatar" aria-hidden="true">K</span>
+        <p><small id="who-label">Prototype</small><span id="who-line">On this device</span></p>
+      </div>
+      <div class="side-links">
+        <button type="button" class="link" id="logout">Log out</button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="app" tabindex="-1">
+    <!-- ===== Dashboard ===== -->
+    <section id="dashboard" class="page" aria-labelledby="hero-line">
+      <div class="dash-top">
+        <div class="hero">
+          <p class="hero-date" id="hero-date"></p>
+          <h1 id="hero-line"></h1>
+          <p class="hero-sub" id="hero-sub"></p>
+          <div class="flow" id="flow" role="img"></div>
+          <ul class="flow-legend" id="flow-legend"></ul>
+        </div>
+        <aside class="nudge" id="nudge" aria-live="polite"></aside>
+      </div>
+
+      <ul class="stats" id="dash-stats" aria-label="Monthly figures"></ul>
+
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2>Price board</h2>
+          <a class="btn btn-quiet btn-small" href="#products">Edit products</a>
+        </div>
+        <div class="toolbar">
+          <label class="search"><span class="sr-only">Search products</span>
+            <input type="search" id="board-search" placeholder="Search products" autocomplete="off">
+          </label>
+          <label class="filter"><span class="sr-only">Sort by</span>
+            <select id="board-sort">
+              <option value="profit">Highest monthly profit</option>
+              <option value="margin">Lowest profit share first</option>
+              <option value="price">Highest selling price</option>
+              <option value="name">Name, A to Z</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table class="board cards">
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col" class="num">Cost per piece</th>
+                <th scope="col" class="num">Selling price</th>
+                <th scope="col" class="num">Profit per piece</th>
+                <th scope="col" class="num">Sold per month</th>
+                <th scope="col" class="num">Monthly profit</th>
+              </tr>
+            </thead>
+            <tbody id="dash-board"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Products ===== -->
+    <section id="products" class="page" aria-labelledby="prod-title" hidden>
+      <header class="page-head">
+        <h1 id="prod-title">Products</h1>
+        <p class="muted">Enter what one batch costs to make. KwentaWise works out the cost per piece and a fair selling price as you type.</p>
+      </header>
+      <div class="split">
+        <div class="sheet list-panel">
+          <div class="sheet-head">
+            <h2>Your products</h2>
+            <button type="button" class="btn btn-primary btn-small" id="add-product">Add product</button>
+          </div>
+          <div class="list-tools">
+            <label class="search"><span class="sr-only">Search products</span>
+              <input type="search" id="product-search" placeholder="Search" autocomplete="off">
+            </label>
+            <label class="filter"><span class="sr-only">Category</span>
+              <select id="product-category"></select>
+            </label>
+          </div>
+          <ul class="product-list" id="product-list"></ul>
+        </div>
+
+        <form class="sheet editor" id="product-form" novalidate>
+          <div class="sheet-head">
+            <h2 id="editor-title">Edit product</h2>
+            <button type="button" class="btn btn-danger" id="delete-product">Delete</button>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">Product name
+              <input name="name" required maxlength="60" placeholder="e.g. Banana cue">
+            </label>
+            <label class="field">Category
+              <input name="category" maxlength="40" placeholder="e.g. Snacks" list="category-list">
+            </label>
+            <label class="field">Pieces per batch
+              <input name="batchSize" type="number" min="1" step="1" inputmode="numeric" required>
+            </label>
+            <label class="field">Packaging per piece (₱)
+              <input name="packaging" type="number" min="0" step="0.25" inputmode="decimal">
+            </label>
+          </div>
+          <datalist id="category-list"></datalist>
+          <datalist id="unit-list"><option value="kg"></option><option value="g"></option><option value="L"></option><option value="mL"></option><option value="pc"></option><option value="pack"></option><option value="can"></option><option value="bottle"></option><option value="bag"></option><option value="sack"></option><option value="tray"></option><option value="dozen"></option></datalist>
+
+          <fieldset class="items">
+            <legend>Ingredients and materials for one batch</legend>
+            <div class="item-head" aria-hidden="true"><span>Ingredient or material</span><span>Amount used</span><span>Cost</span><span></span></div>
+            <div id="item-rows"></div>
+            <div class="items-foot">
+              <button type="button" class="btn btn-quiet btn-small" id="add-item">Add ingredient</button>
+              <p class="items-total">Ingredients total <b id="items-total">₱0.00</b></p>
+            </div>
+            <p class="hint">Prices come from the <a href="#ingredients">Ingredients</a> page. Change a price there and every product that uses it updates.</p>
+          </fieldset>
+
+          <div class="grid-2">
+            <label class="field">Labor for one batch (₱)
+              <input name="labor" type="number" min="0" step="1" inputmode="decimal">
+            </label>
+            <label class="field">Markup (%)
+              <input name="markup" type="number" min="0" max="500" step="1" inputmode="numeric">
+            </label>
+            <label class="field">Expected pieces sold per month
+              <input name="monthlySales" type="number" min="0" step="1" inputmode="numeric">
+            </label>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Save product</button>
+            <button type="button" class="btn btn-quiet" id="cancel-edit">Undo changes</button>
+            <span class="saved" id="saved-note" role="status"></span>
+          </div>
+        </form>
+
+        <aside class="placard" aria-labelledby="placard-title">
+          <h2 id="placard-title" class="sr-only">Price result</h2>
+          <div class="placard-top">
+            <p class="placard-name" id="placard-name">—</p>
+            <p class="placard-month" id="placard-month"></p>
+          </div>
+          <p class="placard-label">Sell each piece for</p>
+          <p class="placard-price" id="placard-price">₱0</p>
+          <dl class="breakdown" id="breakdown"></dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== Ingredients and materials ===== -->
+    <section id="ingredients" class="page" aria-labelledby="ing-title" hidden>
+      <header class="page-head">
+        <h1 id="ing-title">Ingredients and materials</h1>
+        <p class="muted">Enter each item the way you buy it, like 1 kg of rice flour for ₱70. KwentaWise works out the cost per kg, gram or piece for your recipes.</p>
+      </header>
+      <div class="two-col">
+        <div class="sheet">
+          <div class="sheet-head">
+            <h2>Your list</h2>
+            <span class="muted small" id="mat-count"></span>
+          </div>
+          <div class="toolbar">
+            <label class="search"><span class="sr-only">Search ingredients and materials</span>
+              <input type="search" id="mat-search" placeholder="Search ingredients and materials" autocomplete="off">
+            </label>
+            <label class="filter"><span class="sr-only">Type</span>
+              <select id="mat-type">
+                <option value="">All types</option>
+                <option value="Ingredient">Ingredients</option>
+                <option value="Material">Materials</option>
+                <option value="unused">Not used yet</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table class="board stack-table" id="mat-table">
+              <thead><tr>
+                <th scope="col">Item</th>
+                <th scope="col">Bought as</th>
+                <th scope="col" class="num">Cost per unit</th>
+                <th scope="col">Used in</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr></thead>
+              <tbody id="mat-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="side-stack">
+          <div class="sheet" id="mat-form-card">
+            <h2 class="sheet-title" id="mat-form-title">Add an ingredient</h2>
+            <div id="mat-form-slot"></div>
+          </div>
+          <div class="sheet">
+            <h2 class="sheet-title">Monthly spending</h2>
+            <p class="muted small sheet-note" id="mat-spend-note"></p>
+            <ul class="share-list" id="mat-spend"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Expenses ===== -->
+    <section id="expenses" class="page" aria-labelledby="exp-title" hidden>
+      <header class="page-head">
+        <h1 id="exp-title">Monthly expenses</h1>
+        <p class="muted">Costs you pay every month even when nothing is sold, like rent, electricity, internet and permits.</p>
+      </header>
+      <div class="two-col">
+        <div class="sheet">
+          <div class="sheet-head"><h2>Your monthly expenses</h2><span class="muted small" id="exp-count"></span></div>
+          <div class="toolbar">
+            <label class="search"><span class="sr-only">Search expenses</span>
+              <input type="search" id="exp-search" placeholder="Search expenses" autocomplete="off">
+            </label>
+            <label class="filter"><span class="sr-only">Category</span>
+              <select id="exp-filter"></select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table class="board" id="exp-table">
+              <thead><tr><th scope="col">Expense</th><th scope="col" class="num">Per month</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="expense-rows"></tbody>
+              <tfoot><tr><th scope="row" id="expense-total-label">Total</th><td class="num" id="expense-total"></td><td></td></tr></tfoot>
+            </table>
+          </div>
+          <p class="cover-note" id="expense-cover" hidden></p>
+        </div>
+        <div class="side-stack">
+          <div class="sheet">
+            <h2 class="sheet-title">Add an expense</h2>
+            <form id="expense-form" class="stack-form" novalidate>
+              <label class="field">Expense
+                <input name="name" required maxlength="40" placeholder="e.g. Electricity">
+              </label>
+              <label class="field">Category
+                <select name="category"></select>
+              </label>
+              <label class="field">Amount per month (₱)
+                <input name="amount" type="number" min="0" step="0.01" required inputmode="decimal" placeholder="0.00">
+              </label>
+              <button type="submit" class="btn btn-primary">Add expense</button>
+            </form>
+          </div>
+          <div class="sheet">
+            <h2 class="sheet-title">Share of the total</h2>
+            <ul class="share-list" id="expense-share"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Break-even ===== -->
+    <section id="breakeven" class="page" aria-labelledby="be-title" hidden>
+      <header class="page-head">
+        <h1 id="be-title">Break-even</h1>
+        <p class="muted">How many pieces you need to sell each month before the business starts earning.</p>
+      </header>
+      <div class="two-col">
+        <div class="sheet">
+          <label class="field">Product
+            <select id="be-product"></select>
+          </label>
+          <div id="be-result"></div>
+        </div>
+        <aside class="sheet">
+          <h2 class="sheet-title">All products</h2>
+          <p class="muted small" id="be-all-note"></p>
+          <ul class="be-list" id="be-all"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== Settings ===== -->
+    <section id="settings" class="page" aria-labelledby="set-title" hidden>
+      <header class="page-head">
+        <h1 id="set-title">Settings</h1>
+        <p class="muted">Your business details, how prices are worked out, and the sample data.</p>
+      </header>
+      <div class="two-col">
+        <form class="sheet stack-form" id="settings-form" novalidate>
+          <h2>Business</h2>
+          <div class="grid-2 tight">
+            <label class="field">Business name
+              <input name="businessName" maxlength="60" placeholder="e.g. Aling Rosa's Merienda">
+            </label>
+            <label class="field">Owner name
+              <input name="ownerName" maxlength="60" placeholder="e.g. Rosa Dela Cruz">
+            </label>
+          </div>
+          <h2 class="form-section">Pricing</h2>
+          <div class="grid-2 tight">
+            <label class="field">Markup for new products (%)
+              <input name="defaultMarkup" type="number" min="0" max="500" step="1" inputmode="numeric">
+            </label>
+            <label class="field">Selling days per month
+              <input name="sellingDays" type="number" min="1" max="31" step="1" inputmode="numeric">
+            </label>
+          </div>
+          <label class="check-row"><input type="checkbox" name="roundUp">
+            <span><b>Round selling prices up to the next whole peso</b><small>₱17.10 becomes ₱18, so you never charge less than cost plus markup. Turn off to keep centavos.</small></span>
+          </label>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Save settings</button>
+            <span class="saved" id="settings-note" role="status"></span>
+          </div>
+        </form>
+        <div class="side-stack">
+          <div class="sheet">
+            <h2 class="sheet-title">Sample data</h2>
+            <p class="muted small sheet-note">The sample is a merienda stall with banana cue, puto with cheese and iced coffee. Use it to try KwentaWise or to demonstrate it.</p>
+            <div class="stack-buttons">
+              <button type="button" class="btn btn-quiet" id="reset-sample">Reset to sample data</button>
+              <button type="button" class="btn btn-quiet btn-text-danger" id="clear-data">Start with empty records</button>
+            </div>
+          </div>
+          <div class="sheet">
+            <h2 class="sheet-title">Account</h2>
+            <dl class="facts" id="account-facts"></dl>
+            <div class="stack-buttons">
+              <button type="button" class="btn btn-quiet" id="logout-2">Log out</button>
+              <button type="button" class="btn btn-quiet btn-text-danger" id="delete-account" hidden>Delete account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/products.js"></script>
+  <script src="js/pages/ingredients.js"></script>
+  <script src="js/pages/expenses.js"></script>
+  <script src="js/pages/breakeven.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

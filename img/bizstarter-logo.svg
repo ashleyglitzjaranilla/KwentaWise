@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="BizStarter logo">
+  <rect width="120" height="120" rx="26" fill="#1d5a3c"/>
+  <path d="M30 34h34l26 26-30 30-30-30z" fill="#ffffff"/>
+  <circle cx="44" cy="48" r="6" fill="#1d5a3c"/>
+  <path d="M48 76l11-11 8 8 12-13" fill="none" stroke="#c21f18" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M71 59h8v8" fill="none" stroke="#c21f18" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

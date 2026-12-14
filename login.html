@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · KwentaWise</title>
+  <link rel="icon" href="img/kwentawise-mark.png" type="image/png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="login">
+    <aside class="login-brand">
+      <a class="back" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to home</a>
+      <div class="logo-card"><img src="img/kwentawise-logo-full.png" alt="KwentaWise logo: cost, price, profit" width="480" height="457"></div>
+      <div>
+        <h2 id="brand-line">Your prices, costs and profit, right where you left them.</h2>
+        <p class="lede">Log in to update a price, add this month's bills or check how many pieces you need to sell.</p>
+      </div>
+      <div class="month-card">
+        <p class="label">Sample business, you keep</p>
+        <p class="amount">₱9,480 a month</p>
+        <div class="minibar"><span></span><span></span><span></span></div>
+        <p class="note">Banana cue, puto with cheese and iced coffee.</p>
+      </div>
+    </aside>
+
+    <main class="login-main">
+      <form class="login-form" id="login-form" novalidate>
+        <div>
+          <h1 id="form-title">Log in</h1>
+          <p class="muted" id="form-lede">Welcome back. Enter your email and password.</p>
+        </div>
+        <p class="form-msg error" id="form-error" role="alert" hidden></p>
+        <p class="form-msg info" id="form-info" role="status" hidden></p>
+
+        <div class="register-only grid-pair" hidden>
+          <label class="field">Your name
+            <input type="text" name="ownerName" placeholder="e.g. Rosa Dela Cruz" autocomplete="name" maxlength="60">
+          </label>
+          <label class="field">Business name
+            <input type="text" name="businessName" placeholder="e.g. Rosa's Merienda" autocomplete="organization" maxlength="60">
+          </label>
+        </div>
+        <label class="field">Email
+          <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </label>
+        <div class="field">
+          <div class="field-row">
+            <label for="password">Password</label>
+            <button type="button" class="text-btn" id="forgot">Forgot password?</button>
+          </div>
+          <div class="pw">
+            <input type="password" id="password" name="password" placeholder="At least 8 characters" autocomplete="current-password" minlength="8" required>
+            <button type="button" id="toggle-pw" aria-controls="password" aria-pressed="false">Show</button>
+          </div>
+          <div class="pw-meter register-only" id="pw-meter" hidden aria-live="polite"><span></span><small></small></div>
+        </div>
+        <label class="field register-only" hidden>Confirm password
+          <input type="password" name="confirm" placeholder="Type the password again" autocomplete="new-password">
+        </label>
+        <label class="check register-only" hidden><input type="checkbox" name="withSample">Start with the sample merienda stall so I can explore</label>
+        <label class="check login-only"><input type="checkbox" name="remember" checked>Keep me logged in on this device</label>
+        <button type="submit" class="pill-btn pill-dark" id="submit-btn">Log in</button>
+        <p class="or">or</p>
+        <button type="button" class="pill-btn pill-line" id="sample-btn">Try it with sample data</button>
+        <p class="switch" id="switch-line"><span id="switch-text">New to KwentaWise?</span> <a href="login.html?new=1" id="switch-link">Create an account</a></p>
+        <p class="fine">Accounts and records are saved in this browser only. Nothing is sent to a server.</p>
+      </form>
+    </main>
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

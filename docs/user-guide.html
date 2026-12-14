@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KwentaWise User Guide</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  :root {
+    --ink: #14213d; --ink-soft: #2b3a5c; --text: #1c2539; --muted: #5a6478; --line: #e1e4ec;
+    --paper: #f5f6fa; --keep: #0e9f6e; --keep-tint: #e3f5ee; --mango: #f2a93b; --mango-tint: #fdf1dc; --loss: #c8372d;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 400 10.5pt/1.55 "Atkinson Hyperlegible", "Segoe UI", sans-serif; color: var(--text); }
+  h1, h2, h3 { color: var(--ink); line-height: 1.2; margin: 0; }
+  h2 { font-size: 20pt; font-weight: 800; margin-bottom: 6pt; }
+  h2 .n { display: inline-block; min-width: 26pt; color: var(--mango); }
+  h3 { font-size: 12.5pt; font-weight: 700; margin: 16pt 0 6pt; }
+  p { margin: 0 0 8pt; }
+  .lede { font-size: 11.5pt; color: var(--muted); margin-bottom: 14pt; }
+  .chapter { break-before: page; }
+  .keep { break-inside: avoid; }
+  b, strong { color: var(--ink); }
+  .money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Cover */
+  .cover { height: 263mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-top { display: grid; justify-items: center; text-align: center; gap: 14pt; padding-top: 14mm; }
+  .cover-top img { width: 92mm; }
+  .cover h1 { font-size: 34pt; font-weight: 800; letter-spacing: -.01em; }
+  .cover .sub { font-size: 14pt; color: var(--muted); max-width: 120mm; }
+  .cover-band { background: var(--ink); color: #dfe5f2; border-radius: 10pt; padding: 18pt 22pt; display: grid; grid-template-columns: 1fr 1fr; gap: 10pt 24pt; }
+  .cover-band b { color: #fff; display: block; font-size: 10pt; }
+  .cover-band span { font-size: 9.5pt; color: #aab6d1; }
+  .cover-foot { text-align: center; font-size: 9.5pt; color: var(--muted); }
+
+  /* Contents */
+  .toc { list-style: none; padding: 0; margin: 10pt 0 0; counter-reset: none; }
+  .toc li { display: flex; gap: 10pt; padding: 7pt 0; border-bottom: 1px solid var(--line); font-size: 11.5pt; }
+  .toc li span:first-child { color: var(--mango); font-weight: 800; width: 22pt; }
+  .toc li em { margin-left: auto; color: var(--muted); font-style: normal; font-size: 10pt; }
+
+  /* Steps */
+  ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 6pt 0 10pt; display: grid; gap: 6pt; }
+  ol.steps > li { counter-increment: step; position: relative; padding-left: 28pt; }
+  ol.steps > li::before {
+    content: counter(step); position: absolute; left: 0; top: 0; width: 19pt; height: 19pt; border-radius: 50%;
+    background: var(--ink); color: #fff; font-weight: 800; font-size: 9.5pt; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Figures */
+  figure { margin: 8pt 0 12pt; break-inside: avoid; }
+  figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 6pt; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  .fig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; align-items: start; }
+  .fig-narrow img { max-width: 92mm; }
+  .fig-small img { max-width: 70mm; }
+
+  /* Callouts */
+  .box { border-radius: 8pt; padding: 11pt 14pt; margin: 10pt 0; break-inside: avoid; }
+  .box h4 { margin: 0 0 6pt; font-size: 10.5pt; color: var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .calc { background: var(--paper); border-left: 4pt solid var(--keep); }
+  .tip { background: var(--mango-tint); border-left: 4pt solid var(--mango); }
+  .note { background: #eef1f8; border-left: 4pt solid #6c7aa0; }
+  .placard-fig img { max-width: 62mm; }
+  .box.can-split { break-inside: auto; }
+  table.work tr { break-inside: avoid; }
+  .warn { background: #fbeceb; border-left: 4pt solid var(--loss); }
+
+  /* Worked calculation table */
+  table.work { width: 100%; border-collapse: collapse; margin: 6pt 0 4pt; font-size: 10pt; }
+  table.work th, table.work td { padding: 5pt 8pt; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.work th { font-size: 9pt; color: var(--muted); font-weight: 700; background: #fff; }
+  table.work td.r, table.work th.r { text-align: right; white-space: nowrap; }
+  table.work tr.total td { font-weight: 800; color: var(--ink); border-top: 2px solid var(--ink); }
+  table.work tr.gain td:last-child { color: #0a7d56; font-weight: 800; }
+  table.work tr.short td:last-child { color: var(--loss); font-weight: 800; }
+  .formula { font-weight: 700; color: var(--ink); }
+  code { font: 600 9.5pt Consolas, "Courier New", monospace; background: #eef1f8; padding: 1pt 4pt; border-radius: 3pt; color: var(--ink); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16pt; }
+  ul { margin: 4pt 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  .flow { display: flex; align-items: stretch; gap: 6pt; margin: 10pt 0 14pt; }
+  .flow div { flex: 1; background: var(--ink); color: #fff; border-radius: 6pt; padding: 8pt 9pt; font-size: 9pt; line-height: 1.35; }
+  .flow div b { display: block; color: #fff; font-size: 10pt; margin-bottom: 2pt; }
+  .flow div:nth-child(1) { background: #b8860b; }
+  .flow div:nth-child(2) { background: #c97f14; }
+  .flow div:nth-child(3) { background: #c45a25; }
+  .flow div:nth-child(4) { background: var(--keep); }
+  .flow div:nth-child(5) { background: #b83a31; }
+</style>
+</head>
+<body>
+
+<!-- ============ Cover ============ -->
+<section class="cover">
+  <div class="cover-top">
+    <img src="../img/kwentawise-logo-full.png" alt="KwentaWise logo">
+    <h1>KwentaWise User Guide</h1>
+    <p class="sub">How to log in, add your ingredients, products and expenses, and read every number KwentaWise works out for you.</p>
+  </div>
+  <div class="cover-band">
+    <div><b>What it is</b><span>A web-based cost, pricing and profit calculator for micro enterprises.</span></div>
+    <div><b>Who it is for</b><span>Owners of home-based and small food and retail businesses.</span></div>
+    <div><b>What you need</b><span>A modern web browser. No internet connection or installation.</span></div>
+    <div><b>Demo account</b><span>Login <code style="background:#26386a;color:#fff">kwentawise</code>, password <code style="background:#26386a;color:#fff">kwentawise@2026</code></span></div>
+  </div>
+  <p class="cover-foot">BSIT 1 startup project · St. Francis Xavier College, San Francisco, Agusan del Sur · December 2026</p>
+</section>
+
+<!-- ============ Contents ============ -->
+<section class="chapter">
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li><span>1</span>How KwentaWise works<em>The big picture</em></li>
+    <li><span>2</span>Opening the app and logging in<em>Demo account, sample data, new account</em></li>
+    <li><span>3</span>Finding your way around<em>Menu and the month card</em></li>
+    <li><span>4</span>Step 1: Add your ingredients and materials<em>Cost per unit</em></li>
+    <li><span>5</span>Step 2: Add a product<em>Batch cost, cost per piece, selling price, profit</em></li>
+    <li><span>6</span>Step 3: Add your monthly expenses<em>Total expenses</em></li>
+    <li><span>7</span>Step 4: Read the dashboard<em>Sales, profit, net profit</em></li>
+    <li><span>8</span>Step 5: Check your break-even<em>Pieces to sell each month</em></li>
+    <li><span>9</span>Settings<em>Rounding, selling days, sample data</em></li>
+    <li><span>10</span>Searching, editing, deleting and undoing<em>Everyday tasks</em></li>
+    <li><span>11</span>All the formulas on one page<em>Quick reference</em></li>
+    <li><span>12</span>Questions and problems<em>Where your data is kept</em></li>
+  </ol>
+
+  <div class="box note" style="margin-top:22pt">
+    <h4>The example used in this guide</h4>
+    <p>The guide follows one owner through the app using the demo account. It already holds a sample merienda stall with three products: banana cue, puto with cheese and iced coffee. In the steps below we add a fourth product, <b>turon</b>, and one more expense, a <b>water bill</b>. Every number in this guide is the number the app shows on screen.</p>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="chapter">
+  <h2><span class="n">1</span>How KwentaWise works</h2>
+  <p class="lede">KwentaWise answers one question for a small seller: how much should I sell this product for, and how much will I keep each month?</p>
+  <p>You enter what you buy, what goes into one batch of each product, and the bills you pay every month. KwentaWise does the arithmetic and shows every step in plain words.</p>
+
+  <div class="flow">
+    <div><b>Ingredients</b>What you buy and its price, like 1 kg of rice flour for ₱70.</div>
+    <div><b>Products</b>What goes into one batch, labor, packaging and markup.</div>
+    <div><b>Expenses</b>Rent, electricity, data, permits: paid every month.</div>
+    <div><b>Dashboard</b>Sales, costs and what you keep this month.</div>
+    <div><b>Break-even</b>Pieces to sell to cover your monthly expenses.</div>
+  </div>
+
+  <p>Each page feeds the next one. When you change a number anywhere, every page that uses it updates straight away. For example, if the price of cooking oil goes up, change it once on the Ingredients page. Every product that uses cooking oil gets a new cost per piece and selling price, and the dashboard and break-even update too.</p>
+
+  <h3>Where your information is saved</h3>
+  <p>KwentaWise keeps everything in your web browser on your own device (this is called local storage). It is not sent to any server. It is still there when you close the browser or restart the computer. It is <b>not</b> shared with other devices or other browsers.</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="chapter">
+  <h2><span class="n">2</span>Opening the app and logging in</h2>
+  <p class="lede">Open the file <code>index.html</code> in Chrome, Edge or Firefox. This is the home page.</p>
+
+  <figure><img src="img/01-landing.png" alt="KwentaWise home page"><figcaption>Figure 1. The home page. Choose Log in at the top right, or Start for free to create an account.</figcaption></figure>
+
+  <h3>Option A: Log in with the demo account</h3>
+  <ol class="steps">
+    <li>On the home page, choose <b>Log in</b>.</li>
+    <li>In the <b>Email</b> box, type <code>kwentawise</code>.</li>
+    <li>In the <b>Password</b> box, type <code>kwentawise@2026</code>. Choose <b>Show</b> to check what you typed.</li>
+    <li>Leave <b>Keep me logged in on this device</b> ticked if this is your own device.</li>
+    <li>Choose <b>Log in</b>. The dashboard opens with the sample merienda stall.</li>
+  </ol>
+  <figure class="fig-narrow"><img src="img/02-login.png" alt="Log in page with the demo account"><figcaption>Figure 2. Logging in with the demo account.</figcaption></figure>
+</section>
+
+<section class="chapter">
+  <h3 style="margin-top:0">Option B: Try it with sample data</h3>
+  <p>On the log-in page, choose <b>Try it with sample data</b>. This opens the same sample business without any login. Use it to explore.</p>
+
+  <h3>Option C: Create your own account</h3>
+  <ol class="steps">
+    <li>On the home page choose <b>Start for free</b>, or on the log-in page choose <b>Create an account</b>.</li>
+    <li>Enter <b>your name</b> and your <b>business name</b>.</li>
+    <li>Enter your <b>email</b>. KwentaWise checks that it looks like an email address, such as <code>you@example.com</code>.</li>
+    <li>Enter a <b>password</b> of at least 8 characters. The bar under it shows how strong it is.</li>
+    <li>Type the same password again in <b>Confirm password</b>.</li>
+    <li>Tick <b>Start with the sample merienda stall</b> if you want example data to explore. Leave it unticked to start with empty records.</li>
+    <li>Choose <b>Create account</b>. You are logged in straight away.</li>
+  </ol>
+  <figure class="fig-narrow"><img src="img/03-register.png" alt="Create an account form"><figcaption>Figure 3. Creating an account.</figcaption></figure>
+
+  <div class="box note">
+    <h4>What the log-in page checks</h4>
+    <ul>
+      <li>A wrong password shows <i>“That password is not right.”</i></li>
+      <li>An email with no account shows <i>“There is no account with this email on this device.”</i></li>
+      <li>An email already in use cannot be registered again.</li>
+      <li>Passwords are never saved as typed. KwentaWise keeps only a scrambled (hashed) form of each password.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="chapter">
+  <h2><span class="n">3</span>Finding your way around</h2>
+  <p class="lede">After you log in, the dashboard opens. The dark navy menu on the left takes you to every page.</p>
+  <div class="two">
+    <figure class="fig-small" style="margin-top:0"><img src="img/05-sidebar.png" alt="Sidebar menu"><figcaption>Figure 4. The menu and the month card.</figcaption></figure>
+    <div>
+      <ul>
+        <li><b>Dashboard</b>: this month at a glance.</li>
+        <li><b>Products</b>: batch costs and selling prices.</li>
+        <li><b>Ingredients</b>: what you buy and what it costs.</li>
+        <li><b>Expenses</b>: rent, bills and permits.</li>
+        <li><b>Break-even</b>: pieces needed to cover your expenses.</li>
+        <li><b>Settings</b>: business details, pricing rules and sample data.</li>
+      </ul>
+      <h3>The month card</h3>
+      <p>Below the menu, the card shows how much you are on track to keep this month, in green. It turns red if your expenses are bigger than your profit. The bar shows how each peso of sales is split between product costs (light gray), monthly expenses (blue-gray) and what you keep (green).</p>
+      <p>At the bottom you see who is logged in, and <b>Log out</b>.</p>
+      <div class="box tip"><h4>On a phone</h4><p>The menu becomes a row of icons across the top of the screen. Swipe it sideways to see all six pages.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="chapter">
+  <h2><span class="n">4</span>Step 1: Add your ingredients and materials</h2>
+  <p class="lede">Start with the things you buy. Enter each one the way you buy it at the market. KwentaWise works out what one kilo, gram, liter or piece costs.</p>
+
+  <div class="two">
+    <div>
+      <ol class="steps">
+        <li>Choose <b>Ingredients</b> in the menu.</li>
+        <li>In <b>Add an ingredient</b>, type the <b>Name</b>, for example <i>Lumpia wrapper</i>.</li>
+        <li>Choose the <b>Type</b>. <i>Ingredient</i> is food. <i>Material</i> is everything else you use up, like sticks or LPG.</li>
+        <li>Under <b>How you buy it</b>, enter the <b>Amount</b> (25), the <b>Unit</b> (pc) and the <b>Price</b> you paid (₱50).</li>
+        <li>The green box shows the cost per unit straight away: <b>Cost per pc: ₱2.00</b>.</li>
+        <li>Choose <b>Add to list</b>. A notification confirms it was added.</li>
+      </ol>
+    </div>
+    <figure style="margin-top:0"><img src="img/06-ingredient-form.png" alt="Add an ingredient form"><figcaption>Figure 5. Adding lumpia wrappers bought 25 pieces for ₱50.</figcaption></figure>
+  </div>
+
+  <div class="box calc">
+    <h4>How the cost per unit is computed</h4>
+    <p class="formula">Cost per unit = price you paid ÷ amount you bought</p>
+    <table class="work">
+      <tr><th>Item</th><th>Bought as</th><th class="r">Computation</th><th class="r">Cost per unit</th></tr>
+      <tr><td>Lumpia wrapper</td><td>25 pc for ₱50.00</td><td class="r">₱50.00 ÷ 25</td><td class="r">₱2.00 per pc</td></tr>
+      <tr><td>Saba banana</td><td>20 pc for ₱80.00</td><td class="r">₱80.00 ÷ 20</td><td class="r">₱4.00 per pc</td></tr>
+      <tr><td>Brown sugar</td><td>1 kg for ₱90.00</td><td class="r">₱90.00 ÷ 1</td><td class="r">₱90.00 per kg</td></tr>
+      <tr><td>Cooking oil</td><td>1 L for ₱100.00</td><td class="r">₱100.00 ÷ 1</td><td class="r">₱100.00 per L</td></tr>
+      <tr><td>LPG (11 kg tank)</td><td>11 kg for ₱1,100.00</td><td class="r">₱1,100.00 ÷ 11</td><td class="r">₱100.00 per kg</td></tr>
+      <tr><td>Cheese</td><td>200 g for ₱80.00</td><td class="r">₱80.00 ÷ 200</td><td class="r">₱0.40 per g</td></tr>
+    </table>
+  </div>
+
+  <figure><img src="img/07-ingredients-page.png" alt="Ingredients page"><figcaption>Figure 6. The ingredients list. “Used in” shows which products use each item. The Monthly spending card shows how much you spend on each item in a month.</figcaption></figure>
+  <div class="box tip"><h4>Tip</h4><p>You can use any unit: kg, g, L, mL, pc, pack, can, bag, tray and more. Just use the <b>same unit</b> later when you enter how much goes into a batch.</p></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="chapter">
+  <h2><span class="n">5</span>Step 2: Add a product</h2>
+  <p class="lede">A product is something you sell by the piece. You describe one batch, the amount you make at one time, and KwentaWise works out the cost of each piece and a fair selling price.</p>
+
+  <div class="two">
+    <div>
+      <ol class="steps">
+        <li>Choose <b>Products</b> in the menu, then <b>Add product</b>.</li>
+        <li>Enter the <b>Product name</b> (<i>Turon</i>) and a <b>Category</b> (<i>Snacks</i>).</li>
+        <li>Enter <b>Pieces per batch</b>: how many pieces one batch makes (20).</li>
+        <li>Enter <b>Packaging per piece</b>: the cost of the wrapper, cup or bag for one piece (₱0.50).</li>
+        <li>Under <b>Ingredients and materials for one batch</b>, choose an item from the list and type the <b>amount used</b> in its unit. Choose <b>Add ingredient</b> for each extra row. For turon:
+          <ul>
+            <li>Saba banana: 10 pc</li>
+            <li>Lumpia wrapper: 20 pc</li>
+            <li>Brown sugar: 0.25 kg</li>
+            <li>Cooking oil: 0.275 L</li>
+            <li>LPG: 0.2 kg</li>
+          </ul>
+        </li>
+        <li>Enter <b>Labor for one batch</b>: what you pay, or would pay, someone to make one batch (₱40).</li>
+        <li>Enter the <b>Markup (%)</b>: how much you add on top of the cost (45%).</li>
+        <li>Enter <b>Expected pieces sold per month</b> (400).</li>
+        <li>Watch the navy price card on the right. It updates as you type.</li>
+        <li>Choose <b>Save product</b>.</li>
+      </ol>
+      <div class="box tip"><h4>Item not on the list?</h4><p>In the ingredient list choose <b>+ Add a new ingredient or material…</b>. A small window opens so you can add it without leaving the product.</p></div>
+    </div>
+    <figure style="margin-top:0"><img src="img/08-product-form.png" alt="Product form for turon" style="max-height:190mm; width:auto; max-width:100%; margin:0 auto"><figcaption>Figure 7. The turon batch. Each row shows its own cost.</figcaption></figure>
+  </div>
+</section>
+
+<section class="chapter">
+  <h3 style="margin-top:0">What comes up: the price card</h3>
+  <div class="two">
+    <figure class="placard-fig" style="margin-top:0"><img src="img/09-placard.png" alt="Price card for turon"><figcaption>Figure 8. The price card for turon. It says: sell each piece for ₱15.</figcaption></figure>
+    <div>
+      <p>The price card shows the selling price in large numbers, then every step of the computation from top to bottom. Here is what each line means and how it was worked out.</p>
+      <div class="box note"><h4>Ingredient row cost</h4>
+        <p class="formula">Row cost = amount used × cost per unit</p>
+        <p>Saba banana: 10 pc × ₱4.00 = <b>₱40.00</b><br>
+        Lumpia wrapper: 20 pc × ₱2.00 = <b>₱40.00</b><br>
+        Brown sugar: 0.25 kg × ₱90.00 = <b>₱22.50</b><br>
+        Cooking oil: 0.275 L × ₱100.00 = <b>₱27.50</b><br>
+        LPG: 0.2 kg × ₱100.00 = <b>₱20.00</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box calc can-split">
+    <h4>How the selling price and profit are computed for turon</h4>
+    <table class="work">
+      <tr><th>Line on the card</th><th>Formula</th><th class="r">Turon</th><th class="r">Result</th></tr>
+      <tr><td>Ingredients and materials</td><td>Sum of all ingredient rows</td><td class="r">40 + 40 + 22.50 + 27.50 + 20</td><td class="r">₱150.00</td></tr>
+      <tr><td>Labor</td><td>As entered, for one batch</td><td class="r"></td><td class="r">₱40.00</td></tr>
+      <tr><td>Packaging</td><td>Packaging per piece × pieces per batch</td><td class="r">₱0.50 × 20</td><td class="r">₱10.00</td></tr>
+      <tr class="total"><td>Total batch cost</td><td>Ingredients + labor + packaging</td><td class="r">150 + 40 + 10</td><td class="r">₱200.00</td></tr>
+      <tr class="total"><td>Cost per piece</td><td>Total batch cost ÷ pieces per batch</td><td class="r">₱200.00 ÷ 20</td><td class="r">₱10.00</td></tr>
+      <tr><td>Markup</td><td>Cost per piece × markup %</td><td class="r">₱10.00 × 45%</td><td class="r">+₱4.50</td></tr>
+      <tr><td>Price before rounding</td><td>Cost per piece + markup</td><td class="r">₱10.00 + ₱4.50</td><td class="r">₱14.50</td></tr>
+      <tr class="total"><td>Selling price</td><td>Rounded up to the next whole peso</td><td class="r">₱14.50 → ₱15</td><td class="r">₱15</td></tr>
+      <tr class="gain"><td>Profit per piece</td><td>Selling price − cost per piece</td><td class="r">₱15 − ₱10.00</td><td class="r">₱5.00</td></tr>
+      <tr class="gain"><td>Profit per month</td><td>Profit per piece × expected pieces sold</td><td class="r">₱5.00 × 400</td><td class="r">₱2,000</td></tr>
+    </table>
+    <p style="margin-top:6pt">On the card, the markup line shows <b>+₱5.00</b>. That is the markup after rounding up: the full difference between the selling price and the cost (₱15 − ₱10.00). Rounding up means you never charge less than cost plus your markup. You can turn rounding off in Settings.</p>
+  </div>
+
+  <figure class="fig-narrow"><img src="img/10-toast.png" alt="Saved notification"><figcaption>Figure 9. After saving, a notification confirms the product and its selling price.</figcaption></figure>
+</section>
+
+<section class="chapter">
+  <h3 style="margin-top:0">The products page after saving</h3>
+  <figure><img src="img/11-products-page.png" alt="Products page"><figcaption>Figure 10. Turon now appears in the list with its selling price. Choose any product in the list to see and edit its numbers.</figcaption></figure>
+
+  <div class="box warn">
+    <h4>What KwentaWise checks before saving</h4>
+    <ul>
+      <li>The product must have a name, and no two products can share a name.</li>
+      <li>Pieces per batch must be a whole number of 1 or more.</li>
+      <li>Every ingredient row with an item needs an amount greater than 0.</li>
+      <li>At least one ingredient or material is needed.</li>
+      <li>Markup must be from 0% to 500%. Money and sales cannot be negative.</li>
+    </ul>
+    <p>A red message under the field explains what to fix.</p>
+  </div>
+  <div class="box note"><h4>Unsaved changes</h4><p>If you change a product and try to leave the page without saving, KwentaWise asks first. Choose <b>Keep editing</b> to go back, or <b>Undo changes</b> on the form to put the saved numbers back.</p></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="chapter">
+  <h2><span class="n">6</span>Step 3: Add your monthly expenses</h2>
+  <p class="lede">Monthly expenses are costs you pay every month even when you sell nothing: stall rent, electricity, mobile data, permits.</p>
+  <ol class="steps">
+    <li>Choose <b>Expenses</b> in the menu.</li>
+    <li>In <b>Add an expense</b>, type the name, for example <i>Water bill</i>. KwentaWise suggests a <b>Category</b> from the name (Utilities). You can change it.</li>
+    <li>Enter the <b>Amount per month</b> (₱150).</li>
+    <li>Choose <b>Add expense</b>.</li>
+  </ol>
+  <figure><img src="img/12-expenses.png" alt="Expenses page"><figcaption>Figure 11. The expense list with the new water bill. The total at the bottom is now ₱3,000.00.</figcaption></figure>
+
+  <div class="box calc">
+    <h4>How the total and the shares are computed</h4>
+    <p class="formula">Total monthly expenses = sum of all expenses</p>
+    <p>₱1,500 stall rent + ₱800 electricity + ₱300 mobile data + ₱250 business permit + ₱150 water bill = <b>₱3,000.00</b></p>
+    <p class="formula">Share of the total = expense ÷ total × 100%</p>
+    <p>Stall rent: ₱1,500 ÷ ₱3,000 × 100% = <b>50%</b>. Electricity: ₱800 ÷ ₱3,000 = <b>27%</b>.</p>
+    <p>The gray note under the table compares your monthly product profit (₱14,330) with your expenses (₱3,000). Here they are covered about 4 times over.</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="chapter">
+  <h2><span class="n">7</span>Step 4: Read the dashboard</h2>
+  <p class="lede">The dashboard puts everything together: what you will sell, what it costs, and what you keep this month.</p>
+  <figure><img src="img/15-dashboard.png" alt="Dashboard"><figcaption>Figure 12. The dashboard after adding turon and the water bill.</figcaption></figure>
+
+  <h3>The headline and the money-flow bar</h3>
+  <p>The headline says how much you are on track to keep: <b>₱11,330</b> this month. The bar below shows where every peso of sales goes.</p>
+  <table class="work keep">
+    <tr><th>Part of the bar</th><th>Amount</th><th class="r">Share of sales</th></tr>
+    <tr><td>Product costs (light gray): cost per piece × pieces sold, for all products</td><td class="r">₱28,420</td><td class="r">₱28,420 ÷ ₱42,750 = 66 centavos of every peso</td></tr>
+    <tr><td>Monthly expenses (blue-gray)</td><td class="r">₱3,000</td><td class="r">₱3,000 ÷ ₱42,750 = 7 centavos</td></tr>
+    <tr class="gain"><td>You keep (green)</td><td class="r">₱11,330</td><td class="r">₱11,330 ÷ ₱42,750 = 27 centavos</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h3 style="margin-top:0">The five key figures</h3>
+  <figure><img src="img/16-stats.png" alt="Key figures"><figcaption>Figure 13. The five key figure cards. Choose a card to open the page behind it.</figcaption></figure>
+
+  <div class="box calc">
+    <h4>How each figure is computed</h4>
+    <table class="work">
+      <tr><th>Card</th><th>Formula</th><th class="r">Computation</th><th class="r">Result</th></tr>
+      <tr><td>Expected monthly sales</td><td>Σ (selling price × pieces sold per month)</td><td class="r">₱18×600 + ₱10×1,200 + ₱31×450 + ₱15×400</td><td class="r">₱42,750.00</td></tr>
+      <tr><td>Monthly product profit</td><td>Σ (profit per piece × pieces sold per month)</td><td class="r">₱3,600 + ₱3,480 + ₱5,250 + ₱2,000</td><td class="r">₱14,330.00</td></tr>
+      <tr><td>Monthly expenses</td><td>Sum of all expenses</td><td class="r">see Step 3</td><td class="r">₱3,000.00</td></tr>
+      <tr class="gain"><td>Net monthly profit</td><td>Monthly product profit − monthly expenses</td><td class="r">₱14,330 − ₱3,000</td><td class="r">₱11,330.00</td></tr>
+      <tr><td>Products listed</td><td>Number of products</td><td class="r">with 15 ingredients and materials</td><td class="r">4</td></tr>
+    </table>
+    <p style="margin-top:6pt">Σ means “add up for every product”. Before turon and the water bill, the sample business showed ₱36,750 sales, ₱2,850 expenses and ₱9,480 net monthly profit.</p>
+  </div>
+
+  <h3>One change worth trying</h3>
+  <p>The orange card suggests one change. KwentaWise finds the product that keeps the smallest share of its price. It then shows what a markup 10 points higher would add in a month. Here: puto with cheese keeps ₱2.90 of ₱10 (29%). Raising its markup from 40% to 50% makes the price ₱11 and adds about <b>₱1,200</b> a month (₱1 more profit × 1,200 pieces). If a product sells below its cost, the card warns you about that first.</p>
+
+  <h3>The price board</h3>
+  <figure><img src="img/17-board.png" alt="Price board"><figcaption>Figure 14. The price board compares every product. Search by name or category, and sort by profit, profit share, price or name.</figcaption></figure>
+  <p>“% of price” is the profit share: profit per piece ÷ selling price. For turon: ₱5.00 ÷ ₱15 = <b>33%</b>.</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="chapter">
+  <h2><span class="n">8</span>Step 5: Check your break-even</h2>
+  <p class="lede">Break-even is the number of pieces you must sell in a month for the profit to pay all your monthly expenses. After that number, everything you sell is money you keep.</p>
+  <ol class="steps">
+    <li>Choose <b>Break-even</b> in the menu.</li>
+    <li>Choose a product in the <b>Product</b> list, or choose it on the right under <b>All products</b>.</li>
+  </ol>
+  <figure><img src="img/18-breakeven.png" alt="Break-even page"><figcaption>Figure 15. Turon needs 600 pieces a month. You plan 400, so the bar is orange and the page shows how many more to sell.</figcaption></figure>
+
+  <div class="box calc">
+    <h4>How break-even is computed for turon</h4>
+    <table class="work">
+      <tr><th>Step</th><th>Formula</th><th class="r">Computation</th><th class="r">Result</th></tr>
+      <tr><td>Profit per piece</td><td>Selling price − cost per piece</td><td class="r">₱15 − ₱10.00</td><td class="r">₱5.00</td></tr>
+      <tr class="total"><td>Break-even quantity</td><td>Monthly expenses ÷ profit per piece, rounded up</td><td class="r">₱3,000 ÷ ₱5.00</td><td class="r">600 pieces</td></tr>
+      <tr><td>Per day</td><td>Break-even ÷ selling days, rounded up</td><td class="r">600 ÷ 26</td><td class="r">24 a day</td></tr>
+      <tr class="short"><td>Still to sell</td><td>Break-even − expected sales</td><td class="r">600 − 400</td><td class="r">200 more</td></tr>
+      <tr><td>Extra per day</td><td>Still to sell ÷ selling days, rounded up</td><td class="r">200 ÷ 26</td><td class="r">8 a day</td></tr>
+    </table>
+    <p style="margin-top:6pt">Pieces are always rounded <b>up</b>, because you cannot sell part of a piece. Selling 599 would leave you just short.</p>
+  </div>
+
+  <h3>All products</h3>
+  <p>The list on the right shows each product on its own against the same ₱3,000 of expenses. <b>Covered</b> (green) means the expected sales reach the break-even. <b>Short</b> (orange) means they do not yet.</p>
+  <table class="work keep">
+    <tr><th>Product</th><th class="r">Profit per piece</th><th class="r">₱3,000 ÷ profit, rounded up</th><th class="r">Plans to sell</th><th class="r">Result</th></tr>
+    <tr><td>Banana cue</td><td class="r">₱6.00</td><td class="r">500</td><td class="r">600</td><td class="r">Covered</td></tr>
+    <tr><td>Puto with cheese</td><td class="r">₱2.90</td><td class="r">1,035</td><td class="r">1,200</td><td class="r">Covered</td></tr>
+    <tr><td>Iced coffee (16 oz)</td><td class="r">₱11.67</td><td class="r">258</td><td class="r">450</td><td class="r">Covered</td></tr>
+    <tr class="short"><td>Turon</td><td class="r">₱5.00</td><td class="r">600</td><td class="r">400</td><td class="r">Short</td></tr>
+  </table>
+  <div class="box tip"><h4>What to do when a product is short</h4><p>Sell more pieces, raise the markup so each piece earns more, or lower a cost. Each change shows up on every page straight away.</p></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="chapter">
+  <h2><span class="n">9</span>Settings</h2>
+  <figure><img src="img/19-settings.png" alt="Settings page"><figcaption>Figure 16. Settings.</figcaption></figure>
+  <ul>
+    <li><b>Business name and owner name</b> appear on the dashboard and in the menu.</li>
+    <li><b>Markup for new products</b> is the markup filled in when you choose Add product (30% at first).</li>
+    <li><b>Selling days per month</b> is used for the “per day” figures on the break-even page (26 at first).</li>
+    <li><b>Round selling prices up to the next whole peso</b>: on by default. With it off, turon would sell for ₱14.50 instead of ₱15.</li>
+    <li><b>Reset to sample data</b> puts back the sample merienda stall. Use it before a demonstration.</li>
+    <li><b>Start with empty records</b> removes all products, ingredients and expenses so you can enter your own.</li>
+    <li><b>Delete account</b> removes your account and all its records from this browser.</li>
+  </ul>
+  <p>Choose <b>Save settings</b> after making changes. Reset and Start with empty records both ask you to confirm first. You can undo either from the notification that follows.</p>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="chapter">
+  <h2><span class="n">10</span>Searching, editing, deleting and undoing</h2>
+  <h3 style="margin-top:4pt">Search and filter</h3>
+  <ul>
+    <li><b>Dashboard</b>: search the price board and sort it.</li>
+    <li><b>Products</b>: search by name and filter by category.</li>
+    <li><b>Ingredients</b>: search by name and filter by type, or show items <i>Not used yet</i>.</li>
+    <li><b>Expenses</b>: search by name and filter by category. When filtered, the total shows the amount shown and the total of all expenses.</li>
+  </ul>
+  <h3>Edit</h3>
+  <ul>
+    <li><b>Product</b>: choose it in the list, change the numbers, then choose <b>Save product</b>.</li>
+    <li><b>Ingredient</b>: choose <b>Edit</b> on its row. The form on the right fills in. Choose <b>Save changes</b>. If a selling price changes because of it, the notification lists the old and new price, for example “Puto with cheese ₱10 → ₱11”.</li>
+    <li><b>Expense</b>: choose <b>Edit</b> on its row, change it in place, then choose <b>Save</b> or press Enter. Press Esc to cancel.</li>
+  </ul>
+  <h3>Delete and undo</h3>
+  <div class="two">
+    <div>
+      <p>Every delete asks you to confirm first and says what will happen. Deleting an ingredient that is used in products also removes it from those recipes, and the confirmation names them.</p>
+      <p>After a delete, the notification at the bottom right has an <b>Undo</b> button. Choose it within a few seconds to bring the record back.</p>
+    </div>
+    <figure style="margin-top:0"><img src="img/13-confirm.png" alt="Delete confirmation"><figcaption>Figure 17. Confirming a delete.</figcaption></figure>
+  </div>
+  <h3>Form messages</h3>
+  <div class="two">
+    <figure class="fig-small" style="margin-top:0"><img src="img/14-validation.png" alt="Validation messages"><figcaption>Figure 18. A missing name and amount.</figcaption></figure>
+    <p>When something is missing or not allowed, the field turns red and a short message under it says what to enter. Nothing is saved until every field is right.</p>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="chapter">
+  <h2><span class="n">11</span>All the formulas on one page</h2>
+  <table class="work">
+    <tr><th>What</th><th>Formula</th><th class="r">Turon example</th></tr>
+    <tr><td>Cost per unit of an ingredient</td><td>Price paid ÷ amount bought</td><td class="r">₱50 ÷ 25 pc = ₱2.00 per pc</td></tr>
+    <tr><td>Ingredient row cost</td><td>Amount used × cost per unit</td><td class="r">20 pc × ₱2.00 = ₱40.00</td></tr>
+    <tr><td>Ingredients and materials</td><td>Sum of all ingredient rows</td><td class="r">₱150.00</td></tr>
+    <tr><td>Packaging for a batch</td><td>Packaging per piece × pieces per batch</td><td class="r">₱0.50 × 20 = ₱10.00</td></tr>
+    <tr class="total"><td>Total batch cost</td><td>Ingredients + labor + packaging</td><td class="r">₱150 + ₱40 + ₱10 = ₱200.00</td></tr>
+    <tr class="total"><td>Cost per piece</td><td>Total batch cost ÷ pieces per batch</td><td class="r">₱200 ÷ 20 = ₱10.00</td></tr>
+    <tr><td>Selling price</td><td>Cost per piece + (cost per piece × markup %), rounded up to the next peso</td><td class="r">₱10.00 + ₱4.50 = ₱14.50 → ₱15</td></tr>
+    <tr><td>Profit per piece</td><td>Selling price − cost per piece</td><td class="r">₱15 − ₱10.00 = ₱5.00</td></tr>
+    <tr><td>Profit share</td><td>Profit per piece ÷ selling price</td><td class="r">₱5 ÷ ₱15 = 33%</td></tr>
+    <tr><td>Monthly product profit</td><td>Profit per piece × expected monthly sales</td><td class="r">₱5.00 × 400 = ₱2,000</td></tr>
+    <tr><td>Monthly sales of a product</td><td>Selling price × expected monthly sales</td><td class="r">₱15 × 400 = ₱6,000</td></tr>
+    <tr><td>Total monthly expenses</td><td>Sum of all expenses</td><td class="r">₱3,000.00</td></tr>
+    <tr class="total"><td>Net monthly profit</td><td>Total monthly product profit − monthly expenses</td><td class="r">₱14,330 − ₱3,000 = ₱11,330</td></tr>
+    <tr class="total"><td>Break-even quantity</td><td>Monthly expenses ÷ profit per piece, rounded up</td><td class="r">₱3,000 ÷ ₱5 = 600 pieces</td></tr>
+    <tr><td>Break-even per day</td><td>Break-even quantity ÷ selling days, rounded up</td><td class="r">600 ÷ 26 = 24 a day</td></tr>
+    <tr><td>Monthly spending on an ingredient</td><td>Row cost × (expected monthly sales ÷ pieces per batch)</td><td class="r">₱40 × (400 ÷ 20) = ₱800 of wrappers</td></tr>
+  </table>
+  <div class="box note"><h4>About centavos</h4><p>KwentaWise keeps full precision while computing and only rounds when it shows a number. Money is shown with two decimals (₱10.00). Selling prices are shown as whole pesos when rounding up is on. Pieces are always whole numbers, rounded up.</p></div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="chapter">
+  <h2><span class="n">12</span>Questions and problems</h2>
+  <h3 style="margin-top:4pt">Where is my data?</h3>
+  <p>In this browser on this device. Another browser, another computer or a private (incognito) window will not have it.</p>
+  <div class="box warn"><h4>Careful</h4><p>Clearing your browser's history and site data removes KwentaWise accounts and records. There is no copy on a server.</p></div>
+  <h3>I forgot my password.</h3>
+  <p>There is no email reset, because accounts are only on this device. Create a new account, or use the demo account or sample data.</p>
+  <h3>The demo account looks different from this guide.</h3>
+  <p>Changes you make in the demo account are kept. Open <b>Settings</b> and choose <b>Reset to sample data</b> to start over from the sample merienda stall.</p>
+  <h3>A product shows a red price or “No profit”.</h3>
+  <p>Its selling price does not cover its cost. Raise the markup on the Products page, or check the amounts and prices of its ingredients.</p>
+  <h3>Can I use it on my phone?</h3>
+  <p>Yes. The layout adjusts to small screens, with the menu across the top.</p>
+  <figure class="fig-small"><img src="img/20-mobile.png" alt="Dashboard on a phone"><figcaption>Figure 19. The dashboard on a phone.</figcaption></figure>
+</section>
+
+</body>
+</html>
