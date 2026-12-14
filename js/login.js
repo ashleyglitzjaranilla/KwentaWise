@@ -22,6 +22,9 @@ if (isNew) {
   document.querySelectorAll(".register-only").forEach((n) => { n.hidden = false; });
   document.querySelectorAll(".login-only").forEach((n) => { n.hidden = true; });
   f.password.autocomplete = "new-password";
+  // Sign-up asks for an email; it becomes the username for logging in.
+  document.getElementById("id-label").textContent = "Email";
+  Object.assign(f.email, { type: "email", placeholder: "you@example.com", autocomplete: "email" });
   document.getElementById("switch-text").textContent = "Already have an account?";
   const link = document.getElementById("switch-link");
   link.textContent = "Log in";
@@ -117,7 +120,7 @@ form.addEventListener("submit", async (e) => {
   }
 
   const isDemo = email === DEMO_LOGIN.email;
-  if (!isDemo && !emailOk(email)) return showError("Enter your email address, like you@example.com.", f.email);
+  if (!email) return showError("Enter your username.", f.email);
   if (!password) return showError("Enter your password.", f.password);
   submit.disabled = true;
   if (isDemo) {
@@ -127,7 +130,7 @@ form.addEventListener("submit", async (e) => {
   submit.disabled = false;
   if (!account) {
     if (!findAccount(email)) {
-      showError("There is no account with this email on this device.", f.email);
+      showError("There is no account with this username on this device.", f.email);
       info.innerHTML = "";
       info.append("New here? ", Object.assign(document.createElement("a"), { href: "login.html?new=1", textContent: "Create an account" }), " or try it with sample data.");
       info.hidden = false;

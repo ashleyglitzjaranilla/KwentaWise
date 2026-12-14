@@ -30,7 +30,7 @@
       <form class="login-form" id="login-form" novalidate>
         <div>
           <h1 id="form-title">Log in</h1>
-          <p class="muted" id="form-lede">Welcome back. Enter your email and password.</p>
+          <p class="muted" id="form-lede">Welcome back. Enter your username and password.</p>
         </div>
         <p class="form-msg error" id="form-error" role="alert" hidden></p>
         <p class="form-msg info" id="form-info" role="status" hidden></p>
@@ -43,8 +43,8 @@
             <input type="text" name="businessName" placeholder="e.g. Rosa's Merienda" autocomplete="organization" maxlength="60">
           </label>
         </div>
-        <label class="field">Email
-          <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <label class="field"><span id="id-label">Username</span>
+          <input type="text" name="email" placeholder="Enter your username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
         </label>
         <div class="field">
           <div class="field-row">
