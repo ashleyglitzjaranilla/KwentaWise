@@ -22,16 +22,15 @@ if (isNew) {
   document.querySelectorAll(".register-only").forEach((n) => { n.hidden = false; });
   document.querySelectorAll(".login-only").forEach((n) => { n.hidden = true; });
   f.password.autocomplete = "new-password";
-  // Sign-up asks for an email; it becomes the username for logging in.
-  document.getElementById("id-label").textContent = "Email";
-  Object.assign(f.email, { type: "email", placeholder: "you@example.com", autocomplete: "email" });
+  // Sign-up asks for a username; the same username is used to log in.
+  f.email.placeholder = "Choose a username";
   document.getElementById("switch-text").textContent = "Already have an account?";
   const link = document.getElementById("switch-link");
   link.textContent = "Log in";
   link.href = "login.html";
 }
 
-// Fill in the email after "Create account" sends someone who already has one here.
+// Fill in the username after "Create account" sends someone who already has one here.
 const presetEmail = new URLSearchParams(location.search).get("email");
 if (presetEmail) f.email.value = presetEmail;
 
@@ -78,12 +77,13 @@ f.password.addEventListener("input", () => {
 
 document.getElementById("forgot").addEventListener("click", () => {
   error.hidden = true;
-  info.textContent = "Accounts are saved in this browser only, so there is no email to reset your password. Create a new account, or try KwentaWise with sample data.";
+  info.textContent = "Accounts are saved in this browser only, so there is no way to reset your password. Create a new account, or try KwentaWise with sample data.";
   info.hidden = false;
 });
 
 /* ---------- Submit ---------- */
-const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+// A username is at least 3 characters with no spaces. An email address also works.
+const usernameOk = (v) => v.length >= 3 && !/\s/.test(v);
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -97,8 +97,9 @@ form.addEventListener("submit", async (e) => {
     const business = f.businessName.value.trim();
     if (!owner) return showError("Enter your name.", f.ownerName);
     if (!business) return showError("Enter your business name. You can change it later in Settings.", f.businessName);
-    if (!emailOk(email)) return showError("Enter your email address, like you@example.com.", f.email);
-    if (findAccount(email)) return showError("An account with this email already exists on this device. Log in instead.", f.email);
+    if (!usernameOk(email)) return showError("Choose a username with at least 3 characters and no spaces.", f.email);
+    if (email === DEMO_LOGIN.email) return showError("That username is the demo account. Choose another, or log in with it instead.", f.email);
+    if (findAccount(email)) return showError("That username is already taken on this device. Choose another, or log in instead.", f.email);
     if (password.length < 8) return showError("Your password needs at least 8 characters.", f.password);
     if (f.confirm.value !== password) return showError("The two passwords do not match.", f.confirm);
     submit.disabled = true;
@@ -113,7 +114,7 @@ form.addEventListener("submit", async (e) => {
     } catch (err) {
       submit.disabled = false;
       showError(err.message === "exists"
-        ? "An account with this email already exists on this device. Log in instead."
+        ? "That username is already taken on this device. Choose another, or log in instead."
         : "This browser would not save your account. Check that it allows site storage, then try again.");
     }
     return;

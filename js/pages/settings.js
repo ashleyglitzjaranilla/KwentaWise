@@ -17,7 +17,7 @@ render.settings = function () {
   const account = session && !session.sample ? accounts().find((a) => a.id === session.accountId) : null;
   const fact = (term, value) => el("div", {}, el("dt", {}, term), el("dd", {}, value));
   $("account-facts").replaceChildren(...(account
-    ? [fact("Email", account.email), fact("Created", new Date(account.created).toLocaleDateString("en-PH", { dateStyle: "long" })), fact("Saved on", "This browser only")]
+    ? [fact("Username", account.email), fact("Created", new Date(account.created).toLocaleDateString("en-PH", { dateStyle: "long" })), fact("Saved on", "This browser only")]
     : [fact("Mode", "Sample data, no account"), fact("Saved on", "This browser only")]));
   $("delete-account").hidden = !account;
 };
