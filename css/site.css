@@ -44,7 +44,7 @@ a { color: var(--ink); }
 .pill-btn svg { width: 18px; height: 18px; flex: none; }
 
 .brandmark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-.brandmark img { width: 44px; height: 44px; }
+.brandmark img { height: 72px; width: auto; }
 .brandmark strong { font-size: 1.25rem; font-weight: 800; color: #14532d; letter-spacing: -0.01em; }
 .brandmark strong span { color: #f05a12; }
 
@@ -63,7 +63,7 @@ a { color: var(--ink); }
 .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--keep); }
 .hero h1 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; }
 .chip { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; height: .86em; min-width: 1.2em; padding: 0 .18em; margin: 0 .04em; border-radius: .22em; }
-.chip img { height: .76em; width: auto; }
+.chip img { height: .78em; width: auto; }
 .chip svg { height: .5em; width: .5em; }
 .chip-keep { background: var(--keep-tint); }
 .chip-peso { background: var(--mango-tint); color: var(--rust); font-size: max(.5em, .875rem); height: 1.72em; padding: 0 .5em; border-radius: .44em; }
@@ -202,7 +202,7 @@ a { color: var(--ink); }
   .top .wrap { padding-block: 12px; }
   .top-actions .text-link { display: none; }
   .top-actions .pill-btn { min-height: 44px; padding: 0 18px; font-size: .875rem; }
-  .brandmark img { width: 40px; height: 40px; }
+  .brandmark img { height: 52px; width: auto; }
   .brandmark strong { font-size: 1.125rem; }
   .hero { padding-block: 24px 36px; gap: 36px; }
   .hero h1 { font-size: 2.25rem; line-height: 1.14; }
